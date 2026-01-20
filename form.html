@@ -1,0 +1,121 @@
+<!-- 
+Imagine you are building a feedback form for a website. The form should collect the 
+following details from the user: 
+○ Full Name (Text Input) 
+○ Email Address (Email Input) 
+○ Password (Password Input for account verification) 
+○ Feedback Category (Dropdown/Select Input) 
+○ Preferred Contact Method (Radio Buttons) 
+○ Additional Features of Interest (Checkboxes) 
+○ Comments (Textarea) 
+○ Submit Button (to send the data) 
+Requirements: 
+○ Use appropriate <label> elements for each input to improve 
+accessibility. 
+○ Group related inputs using <fieldset> and <legend>. 
+○ Add placeholder text to guide users where applicable. 
+○ Ensure required fields are marked using the required attribute. 
+Bonus Challenge: 
+○ Include validation attributes like maxlength, minlength, or pattern 
+where applicable. 
+○ Add the checked or selected attribute to provide default selections.  -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Form</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <h1>Customer Feedback Form</h1>
+
+    <form action="/submit" method="post">
+
+        <!-- Name Input -->
+        <label for="name">Full Name:*  </label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+
+        <!-- Email Input -->
+        <label for="email">Email Address:*  </label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+
+        <!-- Phone Input -->
+        <label for="phone">Phone Number:*<br>
+            <em>(###-###-####)</em>  </label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required
+            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" maxlength="12"><br><br>
+
+        <!-- Password Input -->
+        <label for="password">Password:*<br>
+            <em>(8-20 characters)  </em></label>
+        <input type="password" id="password" name="password" placeholder="Enter your password"
+            required minlength="8" maxlength="20"><br><br>
+
+        <!-- Feedback Category -->
+            <label for="customer-feedback">Feedback Category:*</label>
+
+            <select id="customer-feedback" name="customer-feedback"> 
+                <option value="review">Product Review</option>
+                <option value="issue">Order Issue</option>
+                <option value="return">Return Request</option>
+                <option value="loyalty">Loyalty Program</option>
+            </select><br><br>
+
+        <!-- Preferred Contact Method -->
+        <fieldset>
+            <legend>Preferred Contact Method:*</legend>
+            <label for="email-contact">
+                <input type="radio" id="email-contact" name="contact" value="email" checked> Email
+            </label>
+            <label for="phone-contact">
+                <input type="radio" id="phone-contact" name="contact" value="phone"> Phone
+            </label>
+            <label for="text-contact">
+                <input type="radio" id="text-contact" name="contact" value="text"> Text
+            </label>
+        </fieldset><br><br>
+
+        <!-- Interests -->
+        <fieldset>
+            <legend>Additional Features of Interest:</legend>
+            <label for="affiliates">
+                <input type="checkbox" id="affiliates" name="interests" value="affiliates"> Vendor Affiliate Program
+            </label>
+            <label for="school">
+                <input type="checkbox" id="school" name="interests" value="school"> Bring Our Product to Your School
+            </label>
+            <label for="bulk-orders">
+                <input type="checkbox" id="bulk-orders" name="interests" value="bulk-orders"> Bulk Orders
+            </label>
+        </fieldset><br><br>
+
+        <!-- Comments -->
+        <label for="comments">Comments:</label>
+        <textarea id="comments" name="comments" rows="5" cols="150" placeholder="Write your comments here"></textarea><br><b
+
+        <!-- Submit Button -->
+        <input type="submit" value="Submit">
+    </form>
+
+
+</body>
+
+    <footer>
+           <p>&copy; <b>Lindsay Webb</b>. <i>All rights reserved.</i>
+        </p>
+    </footer>
+
+</html>
